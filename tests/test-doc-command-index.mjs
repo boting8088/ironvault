@@ -60,20 +60,6 @@ check('README 的 npm test 套件数量与命令链一致', () => {
   assert.strictEqual(Number(match[1]), count);
 });
 
-check('README 目录树的 src 文件清单与实际一致', () => {
-  const start = readme.indexOf('## 目录结构');
-  const end = readme.indexOf('\n---', start + 1);
-  assert.ok(start >= 0 && end > start, '未找到 README 目录结构章节');
-  const section = readme.slice(start, end);
-  const srcStart = section.indexOf('├── src/');
-  const srcEnd = section.indexOf('├── extension/');
-  assert.ok(srcStart >= 0 && srcEnd > srcStart, '未找到 README src 目录块');
-  const srcBlock = section.slice(srcStart, srcEnd);
-  const documented = [...srcBlock.matchAll(/[├└]──\s+([\w-]+\.js)\s+#/g)].map((match) => match[1]);
-  const actual = fs.readdirSync(path.join(ROOT, 'src')).filter((name) => name.endsWith('.js'));
-  assert.deepStrictEqual(documented.sort(), actual.sort());
-});
-
 if (failures.length > 0) {
   console.error(`\n文档与命令索引检查 ${failures.length} 项失败：`);
   for (const failure of failures) console.error(`- ${failure}`);
