@@ -508,7 +508,7 @@ npm run test:e2e            # 主 E2E 驱动（e2e-browser.mjs，自启 Chrome�
 IV_DEBUG_PORT=18722 npm run test:e2e   # 复用共享调试 Chrome（扩展已加载时推荐）
 
 # 仓库与文档守卫
-npm run test:no-secrets     # 受控文件里不得出现内网地址与真实口令
+npm run test:no-secrets     # 受控文件里不得出现内网地址
 npm run test:repo-guards    # 仓库发布卫生与工具函数守卫
 npm run test:doc-command-index # README 目录/命令索引与 package.json 一致性
 
@@ -518,7 +518,7 @@ npm run e2e:quick           # 手动：v2 保险库 + Hello 快速解锁真实�
 npm run build:hello         # 构建 Rust Hello 助手（需 Rust + VS Build Tools C++ 负载）
 ```
 
-测试覆盖加密、引擎 CRUD、Native Messaging 帧协议、扩展匹配与填充、内容脚本提交捕获（submit / click / Enter 三类触发 + 登录成功确认制 + 导航暂存确认）、TOTP 生成与过期派生字段、v2 第二因素（真实 DPAPI 往返 / 恢复包 / v1-v2 兼容）、主密码策略与 Quick Unlock（fake Hello）。此外还覆盖：CSV 解析往返（含引号内 `\r`）、vault `rev` 乐观锁的并发拒绝、原子写与配置写盘守卫、掩码输入逐字符解析、仓库涉密守卫（受控文件不得含内网地址与真实口令）。Quick Unlock 的真实 Windows Hello 创建/签名需手动运行 `npm run probe:hello` 并在系统弹窗中完成验证；`npm run e2e:quick` 进一步跑通「v2 保险库 → 启用 Quick Unlock → 锁定 → Hello 快速解锁 → 条目一致」全链路（同样需人工在弹窗中完成验证）。`e2e-browser.mjs` 另有 12 项真机断言，覆盖锁定徽标、解锁、四标签默认安全概况、密码库网址显示、搜索跳转、自动填充、浮层仅账号名、无账号不出现浮层、匹配徽标、改密捕获 `?` 徽标与待保存「更新」。
+测试覆盖加密、引擎 CRUD、Native Messaging 帧协议、扩展匹配与填充、内容脚本提交捕获（submit / click / Enter 三类触发 + 登录成功确认制 + 导航暂存确认）、TOTP 生成与过期派生字段、v2 第二因素（真实 DPAPI 往返 / 恢复包 / v1-v2 兼容）、主密码策略与 Quick Unlock（fake Hello）。此外还覆盖：CSV 解析往返（含引号内 `\r`）、vault `rev` 乐观锁的并发拒绝、原子写与配置写盘守卫、掩码输入逐字符解析、仓库涉密守卫（受控文件不得含内网地址）。Quick Unlock 的真实 Windows Hello 创建/签名需手动运行 `npm run probe:hello` 并在系统弹窗中完成验证；`npm run e2e:quick` 进一步跑通「v2 保险库 → 启用 Quick Unlock → 锁定 → Hello 快速解锁 → 条目一致」全链路（同样需人工在弹窗中完成验证）。`e2e-browser.mjs` 另有 12 项真机断言，覆盖锁定徽标、解锁、四标签默认安全概况、密码库网址显示、搜索跳转、自动填充、浮层仅账号名、无账号不出现浮层、匹配徽标、改密捕获 `?` 徽标与待保存「更新」。
 
 > 隔离 Chromium（默认 18999）在部分 Chrome 版本会为 `--load-extension` 产生幽灵扩展 ID（popup `ERR_FILE_NOT_FOUND`）；本机推荐先启动共享调试 Chrome（端口 18722），确认 `chrome-extension://dfeb…/background.js` 已出现后再用 `IV_DEBUG_PORT=18722` 运行。E2E 会临时把 `config/server.json.vaultPath` 指向测试库，结束后务必核对已恢复真实库路径。
 
@@ -548,6 +548,7 @@ npm run build:hello         # 构建 Rust Hello 助手（需 Rust + VS Build Too
 - 部署：Update 迁移原库、卸载保留清单明确；`-RemoveBackup` 的后果（重装后自定义设置回落默认）写入文档。
 - 测试与验收：套件扩至 63 个；真机 E2E 12 项；完成一轮 13 切片验收并修复 5 项缺陷（`iv edit` 的 `-` 清除、审计级别穿透、无账号浮层正证、E2E 休眠误判、浮层查询无重试），另登记 L-01（CSV 有损为有意设计）与测试健壮性修复。
 - 版本号统一为 **0.5.0**。本版为**首次对外发布**，涵盖 2026-11-07 的内部 0.5.0–0.8.0 合并与 2026-11-08 ~ 2026-12-10 的全部改动；`package.json`、`extension/manifest.json`、`package-lock.json` 同步。
+- 仓库维护（2026-12-10）：公开仓库改为单根提交，只分发源码与可复用的 AutoHotkey 运行时；内部验收/术语文档与本地开发配置不进入公开树；`bin/ironvault-hello-signer.exe` 不再入库，使用 Quick Unlock 前先运行 `npm run build:hello`（需 Rust + VS C++ 工具链）。
 
 ### 0.4.0 — 2026-11-07
 
