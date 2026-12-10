@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head><meta charset="utf-8"><title>Example Login (div button)</title></head>
+<body>
+  <!-- 建模真实 SPA 登录页的非标准登录按钮：<div role=null>，文字「登 录」带空格。
+       用于覆盖 ironvault 扩展 click 兜底识别非标准登录按钮的回归用例。
+       见 tests/test-content-click.mjs 用例8 与 tests/e2e-browser.mjs 捕获子用例。 -->
+  <form id="login">
+    <input type="text" name="username" autocomplete="username" value="" placeholder="用户名">
+    <input type="password" name="password" autocomplete="current-password" value="" placeholder="密码">
+    <div class="login-btn">登 录</div>
+  </form>
+  <script>
+    // 建模 SPA 登录成功：登录视图被重渲染掉（content.js 捕获的「成功信号」之一）。
+    // 捕获现为确认制：提交只暂存，登录视图消失（或导航/路由变化）才上报——失败场景不提示保存。
+    document.querySelector('.login-btn').addEventListener('click', function () {
+      setTimeout(function () { document.getElementById('login').style.display = 'none'; }, 300);
+    });
+  </script>
+</body>
+</html>

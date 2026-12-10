@@ -1,0 +1,15 @@
+# 行尾与二进制策略
+#
+# 本仓库以 Windows 为唯一目标平台，.cmd / .bat 必须保持 CRLF。
+# 实测（2026-11-11）：LF-only 的纯 ASCII 批处理在本机能跑，但 LF-only + 非 ASCII
+# 会让 REM 行被劈开、尾巴当命令执行；统一 CRLF 可以同时避开这两种情况。
+# 其余文本文件的行尾沿用本机 core.autocrlf 设置，不在此强制归一化，
+# 避免一次 checkout 把原本的 CRLF 静默改掉。
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# 二进制产物：外部运行时 exe、源码归档与扩展图标。
+# 显式声明 binary，防止行尾转换改动字节。
+*.exe binary
+*.zip binary
+*.png binary

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light dark" />
+<!-- IronVault popup · 铸铁方案；id / class / data-action 沿用现有脚本，改动见 JS修改说明.md -->
+<style>
+:root{
+  --iv-bg: #F4F5F7;
+  --iv-surface: #FFFFFF;
+  --iv-surface2: #EBEDF0;
+  --iv-text: #16191D;
+  --iv-muted: #59616B;
+  --iv-border: #D5D9DF;
+  --iv-accent: #2F5BD3;
+  --iv-on-accent: #FFFFFF;
+  --iv-accent-soft: #E6ECFB;
+  --iv-bad: #B42318;
+  --iv-bad-soft: #FDECEA;
+  --iv-bad-text: #9B1C13;
+  --iv-warn: #8A5300;
+  --iv-warn-dot: #BA7400;
+  --iv-ok: #1B7040;
+  --iv-ok-soft: #E3F3E8;
+  --iv-r: 6px;
+  --iv-bw: 1px;
+}
+:root{color-scheme:light dark;}
+@media(prefers-color-scheme:dark){:root{
+  --iv-bg: #121417;
+  --iv-surface: #1B1E23;
+  --iv-surface2: #262A31;
+  --iv-text: #E8EAED;
+  --iv-muted: #A7B0BC;
+  --iv-border: #414852;
+  --iv-accent: #86A3F7;
+  --iv-on-accent: #0C1224;
+  --iv-accent-soft: #1F2943;
+  --iv-bad: #B82830;
+  --iv-bad-soft: #3A1716;
+  --iv-bad-text: #FFB5AD;
+  --iv-warn: #F2B65A;
+  --iv-warn-dot: #F2B65A;
+  --iv-ok: #5BD08A;
+  --iv-ok-soft: #123020;
+  --iv-r: 6px;
+  --iv-bw: 1px;
+}}
+body{width:380px;margin:0;font:13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;color:var(--iv-text);background:var(--iv-bg);-webkit-font-smoothing:antialiased;}
+body,body *,body *::before,body *::after{box-sizing:border-box;}
+body .header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px 12px 14px;background:var(--iv-surface);border-bottom:var(--iv-bw) solid var(--iv-border);}
+body .brand{display:flex;align-items:center;gap:8px;min-width:0;}
+body .brand svg{width:20px;height:20px;flex:none;color:var(--iv-accent);}
+body .header h2{margin:0;font-size:15px;font-weight:700;color:var(--iv-text);}
+body .header-actions{display:flex;align-items:center;gap:2px;}
+body .dot{display:inline-block;width:8px;height:8px;margin:0 8px 0 4px;border-radius:50%;background:var(--iv-muted);box-shadow:0 0 0 3px var(--iv-surface2);}
+body .dot.ok{background:var(--iv-ok);box-shadow:0 0 0 3px var(--iv-ok-soft);}
+body .dot.err{background:var(--iv-bad);box-shadow:0 0 0 3px var(--iv-bad-soft);}
+body button{font:inherit;font-size:13px;font-weight:600;min-height:34px;padding:0 16px;border:0;border-radius:var(--iv-r);background:var(--iv-accent);color:var(--iv-on-accent);cursor:pointer;white-space:nowrap;transition:background-color .14s,color .14s,border-color .14s,box-shadow .14s,transform .1s;}
+body button:hover{box-shadow:inset 0 0 0 2px var(--iv-on-accent);}
+body button:active{transform:translateY(1px);}
+body button:focus-visible,body input:focus-visible{outline:2px solid var(--iv-accent);outline-offset:2px;}
+body button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none;}
+body .btn-sm{min-height:28px;padding:0 9px;font-size:12px;background:var(--iv-surface);color:var(--iv-text);border:var(--iv-bw) solid var(--iv-border);}
+body .btn-sm:hover{box-shadow:none;border-color:var(--iv-accent);color:var(--iv-accent);}
+body .btn-sm[data-action="fill"],body .btn-sm[data-action="save"]{background:var(--iv-accent);color:var(--iv-on-accent);border-color:var(--iv-accent);}
+body .btn-sm[data-action="fill"]:hover,body .btn-sm[data-action="save"]:hover{color:var(--iv-on-accent);box-shadow:inset 0 0 0 1px var(--iv-on-accent);}
+body .btn-more{width:28px;padding:0;font-size:16px;line-height:1;}
+body .btn-icon{width:30px;min-height:30px;padding:0;display:inline-grid;place-items:center;background:transparent;color:var(--iv-muted);}
+body .btn-icon:hover{box-shadow:none;background:var(--iv-surface2);color:var(--iv-text);}
+body .btn-icon svg{width:16px;height:16px;}
+body input:not([type="checkbox"]){font:inherit;height:34px;padding:0 10px;min-width:0;color:var(--iv-text);background:var(--iv-bg);border:var(--iv-bw) solid var(--iv-border);border-radius:var(--iv-r);}
+body input::placeholder{color:var(--iv-muted);opacity:1;}
+body input:not([type="checkbox"]):focus{outline:none;border-color:var(--iv-accent);}
+body input:not([type="checkbox"]):focus-visible{outline:2px solid var(--iv-accent);outline-offset:2px;}
+body input:disabled{opacity:.55;cursor:not-allowed;}
+body .row{display:flex;gap:8px;}
+body .row input{flex:1;width:0;}
+body #hello-unlock-btn{width:100%;margin-top:8px;}
+body .link-btn{width:100%;min-height:auto;margin-top:8px;padding:4px;background:transparent;color:var(--iv-muted);font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:2px;}
+body .link-btn:hover{box-shadow:none;color:var(--iv-text);}
+body .unlock-note{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--iv-muted);text-align:center;}
+body #conn-status:empty,body #status:empty,body #audit-summary:empty{display:none;}
+body #conn-status{padding:8px 14px;font-size:12px;line-height:1.5;}
+body #conn-status.conn-error{background:var(--iv-bad-soft);color:var(--iv-bad-text);font-weight:600;border-bottom:var(--iv-bw) solid var(--iv-bad);}
+body #status{margin:10px 14px 0;padding:8px 10px;font-size:12px;border-radius:var(--iv-r);background:var(--iv-surface2);color:var(--iv-text);}
+body #status.error{background:var(--iv-bad-soft);color:var(--iv-bad-text);font-weight:600;}
+body #status.success{background:var(--iv-ok-soft);color:var(--iv-ok);font-weight:600;}
+body #unlock-panel{padding:30px 18px 26px;}
+body .unlock-mark{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:22px;text-align:center;}
+body .unlock-mark svg{width:44px;height:44px;color:var(--iv-accent);}
+body .unlock-mark p{margin:0;font-size:13px;line-height:1.6;color:var(--iv-muted);}
+body #entries-panel{padding:0;}
+body .tabs{display:flex;gap:2px;padding:0 8px;background:var(--iv-surface);border-bottom:var(--iv-bw) solid var(--iv-border);}
+body .tab{position:relative;flex:1 1 0;min-width:0;min-height:41px;padding:0 2px;border:0;border-radius:0;background:transparent;color:var(--iv-muted);font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;}
+body .tab:hover{background:transparent;box-shadow:none;color:var(--iv-text);}
+body .tab:active{transform:none;}
+body .tab[aria-selected="true"]{color:var(--iv-accent);}
+body .tab[aria-selected="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;border-radius:2px 2px 0 0;background:var(--iv-accent);}
+body .tab:focus-visible{outline:2px solid var(--iv-accent);outline-offset:-2px;}
+body .tab-count{display:inline-block;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--iv-accent);color:var(--iv-on-accent);font-size:11px;font-weight:700;line-height:16px;text-align:center;font-variant-numeric:tabular-nums;}
+body .search-row{position:relative;padding:10px 12px;background:var(--iv-surface);border-bottom:var(--iv-bw) solid var(--iv-border);}
+body .search-row svg{position:absolute;left:22px;top:50%;width:15px;height:15px;transform:translateY(-50%);color:var(--iv-muted);pointer-events:none;}
+body .search-row input{width:100%;padding:0 10px 0 32px;background:var(--iv-bg);}
+body #main-panel{max-height:398px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:4px;}
+body #overview-panel{padding:14px 14px 6px;}
+body .ov-line{margin:0;font-size:13px;line-height:1.65;color:var(--iv-muted);}
+body .ov-line b{font-weight:700;color:var(--iv-text);font-variant-numeric:tabular-nums;}
+body .ov-line b.bad{color:var(--iv-bad-text);}
+body .ov-line b.ok{color:var(--iv-ok);}
+body .risk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;}
+body .risk{padding:9px 10px;border:var(--iv-bw) solid var(--iv-border);border-radius:var(--iv-r);background:var(--iv-surface);}
+body .risk b{display:block;font-size:21px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums;color:var(--iv-text);}
+body .risk span{display:block;margin-top:2px;font-size:12px;color:var(--iv-muted);}
+body .risk[data-zero="true"] b{color:var(--iv-muted);}
+body .risk-breach[data-zero="false"]{background:var(--iv-bad);border-color:var(--iv-bad);}
+body .risk-breach[data-zero="false"] b,body .risk-breach[data-zero="false"] span{color:#FFFFFF;}
+body .risk-expired[data-zero="false"]{background:var(--iv-bad-soft);border-color:var(--iv-bad-soft);}
+body .risk-expired[data-zero="false"] b,body .risk-expired[data-zero="false"] span{color:var(--iv-bad-text);}
+body .risk-soon[data-zero="false"] b,body .risk-soon[data-zero="false"] span{color:var(--iv-warn);}
+body .risk-soon[data-zero="false"] span::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--iv-warn-dot);vertical-align:1px;}
+body #pending-panel{margin:14px 0 0;padding:10px 10px 3px;background:var(--iv-accent-soft);border:var(--iv-bw) dashed var(--iv-accent);border-radius:var(--iv-r);}
+body .pending-title{margin:0 0 2px;font-size:12px;font-weight:700;color:var(--iv-accent);}
+body .pending-item{display:flex;align-items:center;gap:8px;padding:9px 0;}
+body .pending-item + .pending-item{border-top:1px solid var(--iv-border);}
+body .pending-item > div:first-child{flex:1;min-width:0;}
+body .pending-item .entry-title{font-size:13px;}
+body .pending-item .entry-user{white-space:normal;overflow-wrap:anywhere;}
+body .pending-empty{display:none;margin:14px 0 0;padding:26px 12px;font-size:13px;line-height:1.6;color:var(--iv-muted);text-align:center;}
+body #entries-panel[data-tab="pending"] #pending-panel.hidden ~ .pending-empty{display:block;}
+body #vault-panel{padding:8px 0 2px;}
+body .entry-list{padding:0 8px;}
+body .entry{position:relative;border-radius:var(--iv-r);}
+body .entry + .entry{margin-top:2px;}
+body .entry-row{display:flex;align-items:flex-start;gap:8px;padding:10px 8px;border-radius:var(--iv-r);transition:background-color .14s;}
+body .entry-row:hover{background:var(--iv-surface2);}
+body .entry-main{flex:1;min-width:0;}
+body .entry-title{font-size:13.5px;font-weight:600;color:var(--iv-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+body .entry-url{margin-top:2px;font-size:12px;color:var(--iv-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+body .entry-user{margin-top:2px;font-size:12px;color:var(--iv-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+body .entry-actions{display:flex;align-items:center;gap:4px;flex:none;padding-top:2px;}
+body .breach-over{margin-top:7px;padding:8px;font-size:12px;font-weight:600;line-height:1.5;color:#FFFFFF;background:var(--iv-bad);border-radius:var(--iv-r);}
+body .expiry-over{margin-top:7px;padding:7px 8px;font-size:12px;font-weight:600;line-height:1.5;color:var(--iv-bad-text);background:var(--iv-bad-soft);border-radius:var(--iv-r);}
+body .expiry-warn{position:relative;margin-top:6px;padding-left:13px;font-size:12px;line-height:1.5;color:var(--iv-warn);}
+body .expiry-warn::before{content:"";position:absolute;left:1px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--iv-warn-dot);}
+body .entry-drawer{display:flex;flex-direction:column;gap:8px;margin:0 8px 8px;padding:10px;background:var(--iv-surface);border:var(--iv-bw) solid var(--iv-border);border-radius:var(--iv-r);}
+body .drawer-row{display:flex;gap:6px;}
+body .expiry-edit{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--iv-muted);}
+body .expiry-edit .expiry-input{width:72px;height:28px;padding:0 6px;font-size:12px;font-variant-numeric:tabular-nums;}
+body .entry-empty{padding:40px 24px 46px;text-align:center;font-size:13px;line-height:1.7;color:var(--iv-muted);}
+body .entry-empty b{display:block;margin-bottom:3px;font-size:14px;color:var(--iv-text);}
+body .no-match{padding:36px 16px 42px;text-align:center;font-size:13px;color:var(--iv-muted);}
+body #config-panel{padding:2px 14px 8px;}
+body .auto-fill-row,body .setting-row{display:flex;align-items:center;gap:10px;margin:0;padding:14px 0;font-size:13px;border-bottom:1px solid var(--iv-border);}
+body .auto-fill-row{cursor:pointer;}
+body .auto-fill-row input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--iv-accent);}
+body .setting-row{justify-content:space-between;}
+body .setting-row input{width:84px;height:30px;text-align:right;font-variant-numeric:tabular-nums;}
+body .setting-row:last-child{border-bottom:0;}
+body #entries-panel[data-tab="vault"] #overview-panel,body #entries-panel[data-tab="pending"] #overview-panel,body #entries-panel[data-tab="settings"] #overview-panel{display:none;}
+body #entries-panel[data-tab="overview"] #pending-tab-panel,body #entries-panel[data-tab="vault"] #pending-tab-panel,body #entries-panel[data-tab="settings"] #pending-tab-panel{display:none;}
+body #entries-panel[data-tab="overview"] #vault-panel,body #entries-panel[data-tab="pending"] #vault-panel,body #entries-panel[data-tab="settings"] #vault-panel{display:none;}
+body #entries-panel[data-tab="overview"] #config-panel,body #entries-panel[data-tab="pending"] #config-panel,body #entries-panel[data-tab="vault"] #config-panel{display:none;}
+body #entries-panel[data-tab="pending"] #pending-panel{margin-top:0;}
+body .hidden{display:none !important;}
+@media(prefers-reduced-motion:reduce){body *,body *::before,body *::after{animation:none !important;transition:none !important;}}
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 19.5 5.5v5.7c0 4.7-3.2 8.8-7.5 10.3-4.3-1.5-7.5-5.6-7.5-10.3V5.5z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg><h2>IronVault</h2></div>
+    <div class="header-actions">
+      <span id="conn-dot" class="dot" title=""></span>
+      <button id="lock-btn" class="btn-icon" title="锁定保险库" aria-label="锁定保险库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 10.5h11v9h-11z"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></button>
+      <button id="config-btn" class="btn-icon hidden" title="设置" aria-label="设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9"/><path d="M17 7h3"/><path d="M4 17h3"/><path d="M11 17h9"/><path d="M15 4.5v5"/><path d="M9 14.5v5"/></svg></button>
+    </div>
+  </div>
+  <div id="conn-status" class="hidden" role="status" aria-live="polite"></div>
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <div id="unlock-panel">
+    <div class="unlock-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 19.5 5.5v5.7c0 4.7-3.2 8.8-7.5 10.3-4.3-1.5-7.5-5.6-7.5-10.3V5.5z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg><p id="unlock-hint">输入主密码以解锁本地保险库</p></div>
+    <button id="hello-unlock-btn" class="hidden">使用 Windows Hello 解锁</button>
+    <div class="row hidden" id="password-row">
+      <input id="password" type="password" placeholder="主密码" aria-label="主密码" autocomplete="current-password" />
+      <button id="unlock-btn">解锁</button>
+    </div>
+    <button id="use-password-btn" class="link-btn hidden" type="button">使用主密码</button>
+    <button id="retry-hello-btn" class="link-btn hidden" type="button">改用 Windows Hello 解锁</button>
+    <p id="unlock-note" class="unlock-note hidden" aria-live="polite"></p>
+  </div>
+
+  <div id="entries-panel" class="hidden" data-tab="overview">
+    <div class="tabs" role="tablist" aria-label="保险库菜单">
+      <button class="tab" id="tab-vault" role="tab" data-tab="vault" aria-controls="vault-panel" aria-selected="false" tabindex="-1">密码库</button>
+      <button class="tab" id="tab-pending" role="tab" data-tab="pending" aria-controls="pending-tab-panel" aria-selected="false" tabindex="-1">待保存<span id="tab-pending-count" class="tab-count hidden">0</span></button>
+      <button class="tab" id="tab-overview" role="tab" data-tab="overview" aria-controls="overview-panel" aria-selected="true">安全概况</button>
+      <button class="tab" id="tab-settings" role="tab" data-tab="settings" aria-controls="config-panel" aria-selected="false" tabindex="-1">设置</button>
+    </div>
+
+    <div class="search-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/><path d="m15 15 4.5 4.5"/></svg>
+      <input id="search" type="text" placeholder="搜索站点或账号" aria-label="搜索条目" />
+    </div>
+
+    <div id="main-panel">
+      <div id="overview-panel" role="tabpanel" aria-labelledby="tab-overview">
+        <div id="audit-summary" class="hidden"></div>
+      </div>
+
+      <div id="pending-tab-panel" role="tabpanel" aria-labelledby="tab-pending">
+        <div id="pending-panel" class="hidden">
+          <div class="pending-title">待保存凭据</div>
+          <div id="pending-list"></div>
+        </div>
+        <p class="pending-empty">暂无待保存的凭据</p>
+      </div>
+
+      <div id="vault-panel" role="tabpanel" aria-labelledby="tab-vault">
+        <div id="entry-list" class="entry-list"></div>
+        <p class="no-match hidden">没有匹配的条目</p>
+      </div>
+
+      <div id="config-panel" role="tabpanel" aria-labelledby="tab-settings">
+        <button id="config-back-btn" class="btn-icon hidden" title="返回安全概况" aria-label="返回安全概况"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+        <label class="auto-fill-row">
+          <input type="checkbox" id="auto-fill" />
+          <span>自动填充（唯一匹配时自动填）</span>
+        </label>
+        <label class="auto-fill-row">
+          <input type="checkbox" id="quick-unlock" />
+          <span>Windows Hello 快速解锁（仅 v2）</span>
+        </label>
+        <div class="setting-row">
+          <label for="quick-unlock-reauth">主密码复验周期（天，0=关闭）</label>
+          <input id="quick-unlock-reauth" type="number" min="0" max="365" step="1" />
+        </div>
+        <div class="setting-row">
+          <label for="auto-lock">自动上锁（空闲分钟，0=禁用）</label>
+          <input id="auto-lock" type="number" min="0" max="240" step="1" />
+        </div>
+        <div class="setting-row">
+          <label for="default-expiry">默认密码过期（天，0=不过期）</label>
+          <input id="default-expiry" type="number" min="0" max="3650" step="1" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

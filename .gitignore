@@ -1,0 +1,56 @@
+# 保险库明文/加密文件绝不入库（加密文件也不应进版本控制，避免泄露元数据）
+data/vault.enc
+data/*.enc
+# 整库备份与原子写崩溃残留同样是密文，绝不入库
+data/*.bak*
+data/*.tmp
+tests/data/
+# 默认生成的恢复包（等价第二因素，必须离线保管，绝不入库）
+/ironvault-recovery-kit*.txt
+ironvault-recovery-kit*.txt
+# 日志文件
+logs/
+# 本地会话/缓存
+*.session
+# 系统/编辑器
+.DS_Store
+node_modules/
+# bin/ 运行时日志（正常已统一写入 logs/，此行防御性保留：若偶然落 bin/ 也不入库）
+bin/*.log
+
+# Rust 助手产物：源码在 tools/hello-signer/，公开仓库只分发源码、不附带二进制。
+# 需要 Quick Unlock 时本机执行 npm run build:hello（需 Rust + VS C++ 工具链）；
+# 构建产物会嵌入本机构建路径且体积随工具链变化，不入库。
+bin/ironvault-hello-signer.exe
+tools/hello-signer/target/
+
+# 安全审计报告和状态
+.security-code-audit-reports/
+.security-code-audit-state/
+
+# 用户运行配置：可能含本机路径/域名等环境信息，不入库（保留 *.example.json 作模板）
+config/*.json
+!config/*.example.json
+# 部署脚本的配置备份（含本机路径/扩展 ID；时间戳变体一并忽略）
+config/*.bak*
+# 配置原子写的临时残留
+config/*.tmp
+# 配置读改写互斥锁（运行时产物）
+config/*.lock
+# 全局热键映射（本机条目 ID，不入库）
+config/hotkeys.txt
+
+# 密钥与环境变量（全家族，保留模板）
+.env*
+!.env.example
+
+# husky 运行时自动生成的内部脚本目录（非源码，husky 自带 _/.gitignore 已忽略自身，
+# 此处显式声明作为双保险，避免重装/升级时误跟踪）
+.husky/_
+
+# Mimosa 安全钩子运行状态（本机工具态，永不入库）
+.mimosa/
+
+# 本地诊断目标（真实内网地址/测试账号不入库，仅保留模板）
+tests/local/*
+!tests/local/targets.example.json
