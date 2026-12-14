@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>镜像密码登录（display:none 形态，真实 IFCOS 复刻）</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 40px; }
+    .row { margin: 12px 0; }
+    /* 真实 IFCOS 用的是 display:none（不是 0×0 可见）：
+       isVisible/checkVisibilityCSS 会判否，旧的镜像候选池因此漏掉它 */
+    .mirror { display: none; }
+    #login-btn { padding: 6px 18px; }
+  </style>
+</head>
+<body>
+  <!-- AC-39 真机形态复刻：可见 text 密码框 + display:none 的 password 镜像。
+       与 pv-test-login-mirror.html 的区别（两处，都对应真实站点行为）：
+       ① 镜像 display:none；② 页面自己不做「可见框 → 镜像」同步，
+       站点校验只读 #password，因此镜像里的值必须完全由扩展写入。 -->
+  <h2>镜像密码登录（display:none）</h2>
+  <form id="login-form" method="post" action="/pv-test-login-mirror-hidden.html?submitted=1">
+    <div class="row"><input type="text" name="loginName" id="loginName" autocomplete="username" /></div>
+    <div class="row"><input type="text" name="t_password" id="t_password" autocomplete="current-password" /></div>
+    <input type="password" name="password" id="password" class="mirror" tabindex="-1" aria-hidden="true" />
+    <div class="row"><button type="submit" id="login-btn">登录</button></div>
+  </form>
+  <script>
+    window.__clicks = 0;
+    window.__submits = 0;
+    document.getElementById('login-btn').addEventListener('click', () => { window.__clicks++; });
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      window.__submits++;
+      e.preventDefault();
+    });
+  </script>
+</body>
+</html>
