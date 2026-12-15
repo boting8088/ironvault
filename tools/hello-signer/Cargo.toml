@@ -1,0 +1,27 @@
+[package]
+name = "ironvault-hello-signer"
+version = "0.8.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "ironvault-hello-signer"
+path = "src/main.rs"
+
+[dependencies]
+windows = { version = "0.62.2", features = [
+    "Foundation",
+    "Security_Credentials",
+    "Security_Credentials_UI",
+    "Security_Cryptography",
+    "Storage_Streams",
+    "Win32_System_Com",
+] }
+windows-future = "0.3.2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

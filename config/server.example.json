@@ -1,0 +1,43 @@
+{
+  // 浏览器扩展 ID（必需，留空则浏览器断开连接）
+  // 环境变量：IV_EXTENSION_ID
+  // "extensionId": "<由 install.ps1 自动计算并写入>",
+
+  // ── 以下为可选配置，去掉 // 即可启用 ──
+
+  // 自定义 vault 路径（不设则用默认 data/vault.enc）
+  // 环境变量：IV_VAULT_PATH
+  // 支持相对路径（相对项目根解析），目录迁移后只需改一处
+  // "vaultPath": "tests/data/test-vault.enc",
+  // "vaultPath": "data/vault.enc",
+
+  // 剪贴板清除延迟（毫秒，默认 15000）
+  // 环境变量: IV_CLIPBOARD_CLEAR_MS
+  // "clipboardClearMs": 30000,
+
+  // 日志级别: debug | info | warn | error（默认 info）
+  // 环境变量: IV_LOG_LEVEL
+  // "logLevel": "debug",
+
+  // 每个日志前缀保留的按日文件数（默认 30；审计事件与普通日志同文件，追溯窗口即此值，最大 365）
+  // 环境变量: IV_LOG_MAX_FILES
+  // "logMaxFiles": 14,
+
+  // 日志目录（相对项目根或绝对路径，默认 logs/）
+  // 环境变量: IV_LOG_DIR
+  // "logDir": "logs",
+
+  // ── 扩展侧设置（env 由宿主继承，修改后需重启 Chrome / 重载扩展） ──
+
+  // 自动填充开关（默认 false）
+  // 环境变量: IV_AUTO_FILL（true/false/1/0）
+  // "autoFill": true,
+
+  // 自动上锁空闲分钟（0=禁用，默认 5）
+  // 环境变量: IV_AUTO_LOCK_MINUTES（0-240）
+  // "autoLockMinutes": 5,
+
+  // 新条目默认过期天数（0=不过期，默认 0）
+  // 环境变量: IV_DEFAULT_EXPIRY_DAYS（0-3650）
+  // "defaultExpiryDays": 90
+}

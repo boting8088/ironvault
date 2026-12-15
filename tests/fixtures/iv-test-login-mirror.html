@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>镜像密码登录（IFCOS 类复刻）</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 40px; }
+    .row { margin: 12px 0; }
+    /* 必须是真正的 0×0：padding/border 会把 input 撑出体积，ivHasSize 就不再当它是镜像框 */
+    .mirror { position: absolute; left: -9999px; width: 0; height: 0; padding: 0; border: 0; box-sizing: border-box; }
+    #login-btn { padding: 6px 18px; }
+  </style>
+</head>
+<body>
+  <!-- AC-39 浏览器级复刻：可见 text 密码框 + 0×0 隐藏 password 镜像（IFCOS 形态）。
+       页面脚本记录按钮点击次数与提交事件，供 E2E 断言“按按钮提交一次”。 -->
+  <h2>镜像密码登录</h2>
+  <form id="login-form" method="post" action="/iv-test-login-mirror.html?submitted=1">
+    <div class="row"><input type="text" name="loginName" id="loginName" autocomplete="username" /></div>
+    <div class="row"><input type="text" name="t_password" id="t_password" autocomplete="current-password" /></div>
+    <input type="password" name="password" id="password" class="mirror" tabindex="-1" aria-hidden="true" />
+    <div class="row"><button type="submit" id="login-btn">登录</button></div>
+  </form>
+  <script>
+    window.__clicks = 0;
+    window.__submits = 0;
+    document.getElementById('login-btn').addEventListener('click', () => { window.__clicks++; });
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      window.__submits++;
+      // 测试页不真的导航：记数后拦住，便于读取断言
+      e.preventDefault();
+    });
+    // 同步可见框 → 隐藏镜像，模拟站点自身行为（用于确认 content 写入后镜像一致）
+    document.getElementById('t_password').addEventListener('input', (e) => {
+      document.getElementById('password').value = e.target.value;
+    });
+  </script>
+</body>
+</html>

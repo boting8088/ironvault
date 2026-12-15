@@ -1,0 +1,36 @@
+/* IronVault 自动填充浮层 · 铸铁方案；可直接替换，与 popup 共用颜色、圆角与字号 */
+#iv-acct-overlay#iv-acct-overlay *,#iv-acct-overlay#iv-acct-overlay::before,#iv-acct-overlay#iv-acct-overlay::after,#iv-acct-overlay#iv-acct-overlay *::before,#iv-acct-overlay#iv-acct-overlay *::after{all:initial !important;}
+#iv-acct-overlay#iv-acct-overlay{
+  --iv-surface: #FFFFFF !important;
+  --iv-text: #16191D !important;
+  --iv-muted: #59616B !important;
+  --iv-border: #D5D9DF !important;
+  --iv-accent: #2F5BD3 !important;
+  --iv-soft: #E6ECFB !important;
+  --iv-r: 6px !important;
+  --iv-shadow: 0 14px 30px -10px rgba(16,20,28,.35) !important;
+}
+#iv-acct-overlay#iv-acct-overlay{position:absolute !important;z-index:2147483647 !important;display:block !important;box-sizing:border-box !important;width:auto !important;min-width:min(var(--iv-minw, 0px),calc(100vw - 16px)) !important;max-width:min(360px,calc(100vw - 16px)) !important;height:auto !important;max-height:min(280px,calc(100vh - 24px)) !important;overflow:auto !important;margin:4px 0 0 !important;padding:4px !important;float:none !important;clip-path:none !important;background:var(--iv-surface) !important;color:var(--iv-text) !important;border:1px solid var(--iv-border) !important;border-radius:var(--iv-r) !important;box-shadow:var(--iv-shadow) !important;outline:none !important;font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;font-size:13px !important;font-weight:400 !important;font-style:normal !important;line-height:1.45 !important;letter-spacing:0 !important;text-align:left !important;text-transform:none !important;text-shadow:none !important;text-decoration:none !important;text-indent:0 !important;white-space:normal !important;direction:ltr !important;writing-mode:horizontal-tb !important;visibility:visible !important;opacity:1 !important;transform:none !important;filter:none !important;animation:none !important;transition:none !important;isolation:isolate !important;pointer-events:auto !important;color-scheme:light !important;}
+#iv-acct-overlay#iv-acct-overlay[hidden]{display:none !important;}
+#iv-acct-overlay#iv-acct-overlay *{box-sizing:border-box !important;font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;font-size:13px !important;line-height:1.45 !important;color:var(--iv-text) !important;font-style:normal !important;font-weight:400 !important;letter-spacing:0 !important;text-shadow:none !important;text-transform:none !important;text-decoration:none !important;animation:none !important;transition:none !important;}
+#iv-acct-overlay#iv-acct-overlay .iv-item{display:block !important;padding:8px 10px !important;margin:0 !important;border:0 !important;border-radius:var(--iv-r) !important;background:transparent !important;cursor:pointer !important;outline-offset:-2px !important;}
+#iv-acct-overlay#iv-acct-overlay .iv-item + .iv-item{margin-top:2px !important;}
+#iv-acct-overlay#iv-acct-overlay .iv-item:hover,#iv-acct-overlay#iv-acct-overlay .iv-item:focus-visible{background:var(--iv-soft) !important;}
+#iv-acct-overlay#iv-acct-overlay .iv-item:focus-visible{outline:2px solid var(--iv-accent) !important;}
+#iv-acct-overlay#iv-acct-overlay .iv-item:active{background:var(--iv-soft) !important;box-shadow:inset 0 0 0 1px var(--iv-accent) !important;}
+#iv-acct-overlay#iv-acct-overlay .iv-u{display:block !important;font-size:13px !important;font-weight:600 !important;color:var(--iv-text) !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}
+#iv-acct-overlay#iv-acct-overlay .iv-item:hover .iv-u,#iv-acct-overlay#iv-acct-overlay .iv-item:focus-visible .iv-u{color:var(--iv-accent) !important;}
+#iv-acct-overlay#iv-acct-overlay .iv-hint{display:block !important;padding:9px 10px !important;font-size:13px !important;line-height:1.5 !important;color:var(--iv-muted) !important;}
+#iv-acct-overlay#iv-acct-overlay .iv-hint a{display:inline !important;color:var(--iv-accent) !important;text-decoration:underline !important;cursor:pointer !important;}
+#iv-acct-overlay#iv-acct-overlay .iv-hint[data-kind="locked"]{color:var(--iv-accent) !important;}
+#iv-acct-overlay#iv-acct-overlay::after,#iv-acct-overlay#iv-acct-overlay *::before,#iv-acct-overlay#iv-acct-overlay *::after{content:none !important;}
+@media(prefers-color-scheme:dark){#iv-acct-overlay#iv-acct-overlay{
+  --iv-surface: #1B1E23 !important;
+  --iv-text: #E8EAED !important;
+  --iv-muted: #A7B0BC !important;
+  --iv-border: #414852 !important;
+  --iv-accent: #86A3F7 !important;
+  --iv-soft: #1F2943 !important;
+  --iv-r: 6px !important;
+  --iv-shadow: 0 14px 30px -8px rgba(0,0,0,.75) !important;
+}#iv-acct-overlay#iv-acct-overlay{color-scheme:dark !important;}}
